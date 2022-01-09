@@ -2750,14 +2750,14 @@ static s32 createRamTable(char* buf)
 {
     char* ptr = buf;
     ptr += sprintf(ptr, "\n+-----------------------------------+"
-                        "\n|           96KB RAM LAYOUT         |"
+                        "\n|         96KB ADDRESS SPACE        |"
                         "\n+-------+-------------------+-------+"
                         "\n| ADDR  | INFO              | BYTES |"
                         "\n+-------+-------------------+-------+");
 
     static const struct Row {s32 addr; const char* info;} Rows[] =
     {
-        {0,                                         "<VRAM>"},
+        {0,                                         "<VRAM0 / VRAM1>"},
         {offsetof(tic_ram, tiles),                  "TILES"},
         {offsetof(tic_ram, sprites),                "SPRITES"},
         {offsetof(tic_ram, map),                    "MAP"},
@@ -2779,7 +2779,7 @@ static s32 createRamTable(char* buf)
         {offsetof(tic_ram, font.alt),               "ALT FONT"},
         {offsetof(tic_ram, font.alt.params),        "ALT FONT PARAMS"},
         {offsetof(tic_ram, mapping),                "BUTTONS MAPPING"},
-        {offsetof(tic_ram, free),                   "** RESERVED **"},
+        {offsetof(tic_ram, free),                   "... (reserved)"},
         {TIC_RAM_SIZE,                              ""},
     };
 
@@ -2794,29 +2794,37 @@ static s32 createRamTable(char* buf)
 static s32 createVRamTable(char* buf)
 {
     char* ptr = buf;
-    ptr += sprintf(ptr, "\n+-----------------------------------+"
-                        "\n|          16KB VRAM LAYOUT         |"
-                        "\n+-------+-------------------+-------+"
-                        "\n| ADDR  | INFO              | BYTES |"
-                        "\n+-------+-------------------+-------+");
+    ptr += sprintf(ptr, "\n+-------------------------------------+"
+                        "\n|           16KB VRAM LAYOUT          |"
+                        "\n+-------+---------------------+-------+"
+                        "\n| ADDR  | INFO                | BYTES |"
+                        "\n+-------+---------------------+-------+");
 
     static const struct Row {s32 addr; const char* info;} Rows[] =
     {
         {offsetof(tic_ram, vram.screen),        "SCREEN"},
         {offsetof(tic_ram, vram.palette),       "PALETTE"},
         {offsetof(tic_ram, vram.mapping),       "PALETTE MAP"},
-        {offsetof(tic_ram, vram.vars),          "BORDER COLOR"},
+        {offsetof(tic_ram, vram.vars),          "BORDER COLOR (bnk0)"},
+        {offsetof(tic_ram, vram.vars),          "OVR TRANS    (bnk1)"},
         {offsetof(tic_ram, vram.vars.offset),   "SCREEN OFFSET"},
         {offsetof(tic_ram, vram.vars.cursor),   "MOUSE CURSOR"},
         {offsetof(tic_ram, vram.blit),          "BLIT SEGMENT"},
-        {offsetof(tic_ram, vram.reserved),      "... (reserved) "},
+        {offsetof(tic_ram, vram.reserved),      "... (reserved)"},
         {TIC_VRAM_SIZE,                         ""},
     };
 
-    for(const struct Row* row = Rows, *end = row + COUNT_OF(Rows) - 1; row < end; row++)
-        ptr += sprintf(ptr, "\n| %05X | %-17s | %-5i |", row->addr, row->info, (row + 1)->addr - row->addr);
+    for(const struct Row* row = Rows, *end = row + COUNT_OF(Rows) - 1; row < end; row++) {
+        int size = (row + 1)->addr - row->addr;
+        int i = 1;
+        while (size==0) {
+            size = (row + i)->addr - row->addr;
+            i++;
+        }
+        ptr += sprintf(ptr, "\n| %05X | %-19s | %-5i |", row->addr, row->info, size);
+    }
 
-    ptr += sprintf(ptr, "\n+-------+-------------------+-------+\n");
+    ptr += sprintf(ptr, "\n+-------+---------------------+-------+\n");
 
     return strlen(buf);
 }
