@@ -878,7 +878,7 @@ static void fileFound(void* data)
     FREE(loadPublicCartData);
 }
 
-static void printUsage(Console* console, const char* command);
+static bool printUsage(Console* console, const char* command);
 
 static void onLoadCommandConfirmed(Console* console)
 {
@@ -3095,7 +3095,7 @@ static void toUpperStr(char* str)
     }
 }
 
-static void printUsage(Console* console, const char* command)
+static bool printUsage(Console* console, const char* command)
 {
     FOR(const Command*, cmd, Commands)
     {
@@ -3115,12 +3115,13 @@ static void printUsage(Console* console, const char* command)
             }
 
             printLine(console);
-            break;
+            return true;
         }
     }
+    return false;
 }
 
-static void printApi(Console* console, const char* param)
+static bool printApi(Console* console, const char* param)
 {
     FOR(const ApiItem*, api, Api)
     {
@@ -3132,9 +3133,10 @@ static void printApi(Console* console, const char* param)
             printFront(console, "\n\n");
             printBack(console, api->help);
             printLine(console);
-            break;
+            return true;
         }
     }
+    return false;
 }
 
 #define STRBUF_SIZE(name, ...) + STRLEN(#name) + STRLEN(Sep)
@@ -3305,10 +3307,11 @@ static void onHelpCommand(Console* console)
 {
     if(console->desc->count)
     {
+        bool helped = false;
         const char* param = console->desc->params->key;
 
-        printUsage(console, param);
-        printApi(console, param);
+        helped = printUsage(console, param);
+        helped = helped || printApi(console, param);
 
         static const struct Handler {const char* cmd; void(*handler)(Console*);} Handlers[] = 
         {
@@ -3318,8 +3321,16 @@ static void onHelpCommand(Console* console)
         };
 
         FOR(const struct Handler*, ptr, Handlers)
-            if(strcmp(ptr->cmd, param) == 0)
+            if(strcmp(ptr->cmd, param) == 0) {
                 ptr->handler(console);
+                helped = true;
+            }
+        
+        if (!helped) {
+            printError(console,"\nI have no help for ");
+            printError(console,param);
+            printError(console,".\n");
+        }
     }
     else
     {
