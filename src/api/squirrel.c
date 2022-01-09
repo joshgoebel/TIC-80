@@ -1809,6 +1809,7 @@ void evalSquirrel(tic_mem* tic, const char* code) {
 
 tic_script_config SquirrelSyntaxConfig = 
 {
+    .prettyName         = "Squirrel",
     .name               = "squirrel",
     .fileExtension      = ".nut",
     .projectComment     = "//",

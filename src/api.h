@@ -69,6 +69,7 @@ typedef struct
 
 typedef struct
 {
+    const char* prettyName;
     const char* name;
     const char* fileExtension;
     const char* projectComment;

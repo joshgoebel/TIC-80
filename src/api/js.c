@@ -1146,6 +1146,7 @@ void evalJs(tic_mem* tic, const char* code) {
 
 const tic_script_config JsSyntaxConfig =
 {
+    .prettyName         = "JavaScript",
     .name               = "js",
     .fileExtension      = ".js",
     .projectComment     = "//",

@@ -1670,6 +1670,7 @@ static void evalLua(tic_mem* tic, const char* code) {
 
 tic_script_config LuaSyntaxConfig = 
 {
+    .prettyName         = "Lua",
     .name               = "lua",
     .fileExtension      = ".lua",
     .projectComment     = "--",

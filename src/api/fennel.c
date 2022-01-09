@@ -178,6 +178,7 @@ static void evalFennel(tic_mem* tic, const char* code) {
 
 tic_script_config FennelSyntaxConfig =
 {
+    .prettyName         = "Fennel",
     .name               = "fennel",
     .fileExtension      = ".fnl",
     .projectComment     = ";;",

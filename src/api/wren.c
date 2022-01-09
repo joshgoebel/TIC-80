@@ -1677,6 +1677,7 @@ static void evalWren(tic_mem* tic, const char* code)
 
 tic_script_config WrenSyntaxConfig = 
 {
+    .prettyName         = "Wren",
     .name               = "wren",
     .fileExtension      = ".wren",
     .projectComment     = "//",

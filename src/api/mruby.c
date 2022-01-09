@@ -1192,6 +1192,7 @@ static const tic_outline_item* getMRubyOutline(const char* code, s32* size)
 
 const tic_script_config MRubySyntaxConfig =
 {
+    .prettyName         = "Ruby",
     .name               = "ruby",
     .fileExtension      = ".rb",
     .projectComment     = "#",

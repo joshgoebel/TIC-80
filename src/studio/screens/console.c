@@ -140,12 +140,17 @@ static const char* WelcomeText =
 
 static const struct SpecRow {const char* section; const char* info;} SpecText1[] = 
 {
-    {"DISPLAY", "240x136 pixels, 16 colors palette."},
+    {"DISPLAY", "240x136 pixels, 16 color palette."},
     {"INPUT",   "4 gamepads with 8 buttons / mouse / keyboard."},
     {"SPRITES", "256 8x8 tiles and 256 8x8 sprites."},
     {"MAP",     "240x136 cells, 1920x1088 pixels."},
-    {"SOUND",   "4 channels with configurable waveforms."},
-    {"CODE",    "64KB of $LANG_NAMES$.",
+    {"SOUND",   "4 channels with editable waveforms."},
+#ifdef TIC80_PRO
+    {"CODE",    "512KB of $PRETTY_LANG_NAMES$.",
+#else
+    {"CODE",    "64KB of $PRETTY_LANG_NAMES$.",
+#endif
+    {"MEMORY", "112KB of RAM (including 32KB of VRAM)"},
     },
 };
 
@@ -291,6 +296,7 @@ char *str_replace(const char *orig, char *rep, char *with) {
 static char* replaceHelpTokens(const char* text)
 {
     char langnames[10240] = {0};
+    char prettylangnames[10240] = {0};
     char langextensions[10240] = {0};
     char langnamespipe[10240] = {0};
 
@@ -299,11 +305,15 @@ static char* replaceHelpTokens(const char* text)
         bool isSecondToLast = *(conf+2) == NULL;
 
         strcat(langnames, ln->name);
-        if (!isLast)
+        strcat(prettylangnames, ln->prettyName);
+        if (!isLast) {
             strcat(langnames, ", ");
-        if (isSecondToLast)
+            strcat(prettylangnames, ", ");
+        }
+        if (isSecondToLast) {
             strcat(langnames, "or ");
-
+            strcat(prettylangnames, "or ");
+        }
         strcat(langextensions, ln->fileExtension);
         strcat(langextensions, " ");
 
@@ -314,11 +324,13 @@ static char* replaceHelpTokens(const char* text)
 
 
     char* replaced1 = str_replace(text, "$LANG_NAMES$", langnames);
-    char* replaced2 = str_replace(replaced1, "$LANG_EXTENSIONS$", langextensions);
-    char* replaced3 = str_replace(replaced2, "$LANG_NAMES_PIPE$", langnamespipe);
+    char* replaced2 = str_replace(text, "$PRETTY_LANG_NAMES$", prettylangnames);
+    char* replaced3 = str_replace(replaced1, "$LANG_EXTENSIONS$", langextensions);
+    char* replaced4 = str_replace(replaced2, "$LANG_NAMES_PIPE$", langnamespipe);
+    free(replaced3);
     free(replaced2);
     free(replaced1);
-    return replaced3;
+    return replaced4;
 }
 
 
@@ -423,9 +435,11 @@ static void consolePrintOffset(Console* console, const char* text, u8 color, s32
                 const char* cur = ptr;
                 s32 len = CONSOLE_BUFFER_WIDTH;
 
-                while(*cur && !iswrap(*cur++)) len--;
+                while(*cur && !iswrap(*cur++)) {
+                    len--;
+                }
 
-                if(len > 0 && len <= console->cursor.pos.x)
+                if(len > 0 && len <= console->cursor.pos.x + 1)
                 {
                     nextLine(console);
                     console->cursor.pos.x = wrapLineOffset;
@@ -3225,7 +3239,7 @@ static void onHelp_version(Console* console)
 
 static void onHelp_spec(Console* console)
 {
-    printLine(console);
+    printFront(console, "\Specifications:\n");
 
     char buf[TICNAME_MAX];
 
