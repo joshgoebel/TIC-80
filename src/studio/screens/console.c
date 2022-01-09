@@ -80,9 +80,10 @@
     macro(commands)             \
     macro(api)                  \
     macro(keys)                 \
-    macro(buttons)                 \
+    macro(buttons)              \
     macro(startup)              \
     macro(terms)                \
+    macro(libs)                \
     macro(license)
 
 #define IMPORT_CMD_LIST(macro)  \
@@ -159,6 +160,35 @@ static const char* TermsText =
     "## Privacy Policy\n"
     "We store only the user's email and password in encrypted form and will not transfer any personal "
     "information to third parties without explicit permission.";
+
+static const char* OSSLibraryText = 
+    "## Open Source Libraries\n"
+    "\n"
+    "TIC-80 is made possible thanks to many open source libraries:\n"
+    "\n"
+    "- argparse\n"
+    "- blip-buf\n"
+    "- circle-stdlib\n"
+    "- curl\n"
+    "- dirent\n"
+    "- Duktape\n"
+    "- Fennel\n"
+    "- giflib\n"
+    "- http-parser\n"
+    "- libpng\n"
+    "- libuv\n"
+    "- lpeg\n"
+    "- Lua\n"
+    "- MoonScript\n"
+    "- MRuby\n"
+    "- sdl-gpu\n"
+    "- SDL2\n"
+    "- sokol\n"
+    "- Squirrel\n"
+    "- WASM3\n"
+    "- Wren\n"
+    "- zip\n"
+    "- zlib";
 
 static const char* LicenseText = 
     "## MIT License\n"
@@ -2944,7 +2974,7 @@ static void onExport_help(Console* console, const char* param, const char* name,
         FOR(const struct StartupOption*, opt, StartupOptions)
             ptr += sprintf(ptr, "--%-14s %s\n", opt->name, opt->help);
 
-        ptr += sprintf(ptr, "```\n\n%s\n\n%s", TermsText, LicenseText);
+        ptr += sprintf(ptr, "```\n\n%s\n\n%s\n\n%s", OSSLibraryText, TermsText, LicenseText);
 
         onFileExported(console, filename, tic_fs_save(console->fs, filename, buf, strlen(buf), true));        
     }
@@ -3235,6 +3265,12 @@ static void onHelp_terms(Console* console)
 {
     printLine(console);
     printBack(console, TermsText);
+}
+
+static void onHelp_libs(Console* console)
+{
+    printLine(console);
+    printBack(console, OSSLibraryText);
 }
 
 static void onHelp_license(Console* console)
