@@ -2804,7 +2804,7 @@ static s32 createVRamTable(char* buf)
 {
     char* ptr = buf;
     ptr += sprintf(ptr, "\n+-------------------------------------+"
-                        "\n|           16KB VRAM LAYOUT          |"
+                        "\n|       16KB VRAM0/VRAM1 LAYOUT       |"
                         "\n+-------+---------------------+-------+"
                         "\n| ADDR  | INFO                | BYTES |"
                         "\n+-------+---------------------+-------+");
@@ -2817,7 +2817,7 @@ static s32 createVRamTable(char* buf)
         {offsetof(tic_ram, vram.vars),          "BORDER COLOR (bnk0)"},
         {offsetof(tic_ram, vram.vars),          "OVR TRANS    (bnk1)"},
         {offsetof(tic_ram, vram.vars.offset),   "SCREEN OFFSET"},
-        {offsetof(tic_ram, vram.vars.cursor),   "MOUSE CURSOR"},
+        {offsetof(tic_ram, vram.vars.cursor),   "MOUSE POINTER SPR"},
         {offsetof(tic_ram, vram.blit),          "BLIT SEGMENT"},
         {offsetof(tic_ram, vram.reserved),      "... (reserved)"},
         {TIC_VRAM_SIZE,                         ""},
@@ -2834,6 +2834,7 @@ static s32 createVRamTable(char* buf)
     }
 
     ptr += sprintf(ptr, "\n+-------+---------------------+-------+\n");
+    ptr += sprintf(ptr, "\nEach bank of VRAM is 16KB.\n");
 
     return strlen(buf);
 }
