@@ -3259,7 +3259,7 @@ static void onHelp_version(Console* console)
 
 static void onHelp_spec(Console* console)
 {
-    printFront(console, "\Specifications:\n");
+    printFront(console, "\nSpecifications:\n");
 
     char buf[TICNAME_MAX];
 
