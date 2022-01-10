@@ -141,17 +141,16 @@ static const char* WelcomeText =
 static const struct SpecRow {const char* section; const char* info;} SpecText1[] = 
 {
     {"DISPLAY", "240x136 pixels, 16 color palette."},
-    {"INPUT",   "4 gamepads with 8 buttons / mouse / keyboard."},
+    {"INPUT",   "4 gamepads with 8 buttons, mouse, keyboard."},
     {"SPRITES", "256 8x8 tiles and 256 8x8 sprites."},
-    {"MAP",     "240x136 cells, 1920x1088 pixels."},
-    {"SOUND",   "4 channels with editable waveforms."},
+    {"MAP",     "240x136 cells, total 1920x1088 pixels."},
+    {"SOUND",   "4 channels with custom waveforms."},
 #ifdef TIC80_PRO
-    {"CODE",    "512KB of $PRETTY_LANG_NAMES$.",
+    {"CODE",    "512KB of $PRETTY_LANG_NAMES$."},
 #else
-    {"CODE",    "64KB of $PRETTY_LANG_NAMES$.",
+    {"CODE",    "64KB of $PRETTY_LANG_NAMES$."},
 #endif
-    {"MEMORY", "112KB of RAM (including 32KB of VRAM)"},
-    },
+    {"MEMORY", "112KB RAM | 32KB VRAM"},
 };
 
 static const char* TermsText = 
