@@ -245,6 +245,7 @@ static const char* PngExt = PNG_EXT;
 #define CAN_ADDGET_FILE 1
 #endif
 
+static void insertInputText(Console* console, const char* text);
 
 // You must free the result if result is non-NULL. TODO: find a better place for this function?
 char *str_replace(const char *orig, char *rep, char *with) {
@@ -1381,6 +1382,15 @@ static void onClsCommand(Console* console)
     printf("\r");
 
     commandDoneLine(console, false);
+}
+
+
+static void onClsKeystroke(Console* console) {
+    char priorinput[256];
+    strncpy(priorinput, console->input.text, sizeof(priorinput));
+    onClsCommand(console);
+    insertInputText(console, priorinput);
+    scrollConsole(console);
 }
 
 static void onInstallDemosCommand(Console* console)
@@ -3778,7 +3788,7 @@ static void processKeyboard(Console* console)
             if (keyWasPressed(tic_key_a)) processConsoleHome(console);
             else if (keyWasPressed(tic_key_e)) processConsoleEnd(console);
             else if (keyWasPressed(clearKey)) {
-                onClsCommand(console);
+                onClsKeystroke(console);
                 return;
             }
         }
